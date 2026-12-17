@@ -1,0 +1,20 @@
+[project]
+name = "comfyui-ace-music-v1-flash-studio"
+description = "ComfyUI custom nodes for ACE-Music-V1-Flash-Studio: standalone 48 kHz stereo audio-to-latent encoder (SpecEncoder-4096) and upper-band spectral refiner (SpecRefiner-4096)."
+version = "0.1.0"
+license = { file = "LICENSE" }
+dependencies = [
+    "torch>=2.4.0",
+    "torchaudio>=2.4.0",
+    "safetensors>=0.4.5",
+    "huggingface_hub>=0.26.0",
+    "numpy>=1.26.0",
+]
+
+[project.urls]
+Repository = "https://github.com/LumiWasTaken/ComfyUI-ACE-Music-V1-Flash-Studio"
+
+[tool.comfy]
+PublisherId = "lumiwastaken"
+DisplayName = "ACE-Music-V1-Flash-Studio Nodes"
+Icon = ""

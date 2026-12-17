@@ -1,0 +1,5 @@
+torch>=2.4.0
+torchaudio>=2.4.0
+safetensors>=0.4.5
+huggingface_hub>=0.26.0
+numpy>=1.26.0
