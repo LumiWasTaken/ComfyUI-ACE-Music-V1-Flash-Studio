@@ -21,10 +21,16 @@ Stock `ACE-Music-V1-Flash` (including single-file BF16 ComfyUI repacks) ships a 
 ## Included Nodes (`audio/ACE-Music-Flash`)
 
 - **`Load ACE Flash SpecEncoder-4096` (`AceFlashSpecEncoderLoader`)**  
-  Loads `spec_encoder_4096.safetensors` (`84,154,124` parameters) from `ComfyUI/models/acemusic/` or auto-downloads from [`Luni/ACE-Music-V1-Flash-Studio`](https://huggingface.co/Luni/ACE-Music-V1-Flash-Studio).
+  Loads `spec_encoder_4096.safetensors` + `spec_encoder_config.json` (`84,154,124` parameters) from `ComfyUI/models/acemusic/` or auto-downloads from [`Luni/ACE-Music-V1-Flash-Studio`](https://huggingface.co/Luni/ACE-Music-V1-Flash-Studio).
 
 - **`ACE Flash Audio to Latent (SpecEncoder-4096)` (`AceFlashSpecEncodeAudio`)**  
-  Takes any ComfyUI `AUDIO` (`LoadAudio`, etc.), converts to `48 kHz` stereo, and encodes via overlap-crossfaded `AceSpecEncoderV2` into a standard ComfyUI `LATENT` (`{"samples": [B, 128, T_25hz]}` at `25 Hz`). Takes `< 0.5 s` for a `~3 min` track on a simple RTX 5090.
+  Takes any ComfyUI `AUDIO` (`LoadAudio`, etc.), converts to `48 kHz` stereo, and encodes via overlap-crossfaded `AceSpecEncoderV2` into a standard ComfyUI audio `LATENT` (`{"samples": [B, 128, T_25hz], "type": "audio"}` at `25 Hz`). Optionally accepts `decoder` (`ACE_SPEC_DECODER`) to enable closed-loop `z1` spectral residual correction (`residual_corrector`). Takes `< 0.5 s` for a `~3 min` track on a simple RTX 5090.
+
+- **`Load ACE Flash SpecDecoder-4096` (`AceFlashSpecDecoderLoader`)**  
+  Loads the upstream [`ACE-Music/ACE-Music-V1-Flash`](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) `decoder/` (`weights.safetensors` + `config.json`) locally or via Hugging Face auto-download.
+
+- **`ACE Flash Latent to Audio (SpecDecoder-4096)` (`AceFlashSpecDecodeAudio`)**  
+  Decodes `[B, 128, T_25hz]` Flash `LATENT` tensors back to `48 kHz` stereo ComfyUI `AUDIO`, allowing end-to-end latent roundtrips, closed-loop `z1` encoding, and latent-space audio manipulation inside ComfyUI.
 
 - **`Load ACE Flash SpecRefiner-4096` (`AceFlashSpecRefinerLoader`)**  
   Loads `spec_refiner_4096.safetensors` + `refiner_config.json` (`23,496,515` parameters, `1,000`-step checkpoint) from `ComfyUI/models/acemusic/` or auto-downloads from Hugging Face.
